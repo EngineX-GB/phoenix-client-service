@@ -90,6 +90,8 @@ func main() {
 	http.HandleFunc("/config", handler.ConfigHandler)
 	http.HandleFunc("/tools/search/telephone", handler.TelephoneSearchHandler)
 	http.HandleFunc("/tools/search/username", handler.UsernameSearchHandler)
+	http.HandleFunc("/analytics/load/all", handler.HandleAnalyticsLoadForAllUsers)
+	http.HandleFunc("/analytics/load/users", handler.HandleAnalyticsLoadByUserId)
 	http.HandleFunc("/ws", handler.WsHandler)
 
 	err := http.ListenAndServe(fmt.Sprintf(":%s", config.GetServicePort()), nil)
