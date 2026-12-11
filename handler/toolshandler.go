@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"phoenix-client-service/model"
 	"phoenix-client-service/service"
+	"strconv"
 )
 
 func TelephoneSearchHandler(res http.ResponseWriter, req *http.Request) {
@@ -40,6 +41,8 @@ func TelephoneSearchHandler(res http.ResponseWriter, req *http.Request) {
 
 }
 
+// This function takes in a substring or full string of a username and
+// checks through the history of usernames across all users to see if there is a match
 func UsernameSearchHandler(res http.ResponseWriter, req *http.Request) {
 	var errorResponse model.ErrorResponse
 	if req.Method != "GET" {
@@ -48,13 +51,25 @@ func UsernameSearchHandler(res http.ResponseWriter, req *http.Request) {
 	}
 
 	queryParam := req.URL.Query().Get("searchQuery")
+	includeHistoryParam := req.URL.Query().Get("includeHistory")
 
 	if queryParam == "" {
 		errorResponse.PublishErrorResponse(res, 400, "Bad Request", "query parameter 'searchQuery' cannot be blank or null")
 		return
 	}
 
-	records, err := service.SearchUsername(queryParam)
+	if includeHistoryParam == "" {
+		errorResponse.PublishErrorResponse(res, 400, "Bad Request", "query parameter 'includeHistory' cannot be blank or null")
+		return
+	}
+
+	bIncludeHistory, err := strconv.ParseBool(includeHistoryParam)
+	if err != nil {
+		errorResponse.PublishErrorResponse(res, 500, "Internal Server Error", err.Error())
+		return
+	}
+
+	records, err := service.SearchUsername(queryParam, bIncludeHistory)
 
 	if err != nil {
 		errorResponse.PublishErrorResponse(res, 500, "Internal Server Error", err.Error())

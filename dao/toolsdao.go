@@ -35,14 +35,21 @@ func GetTelephoneNumberSearchResults(queryStringArgument string) ([]model.Teleph
 	return records, nil
 }
 
-func GetUsernameSearchResults(queryStringArgument string) ([]model.UsernameSearchResult, error) {
+func GetUsernameSearchResults(queryStringArgument string, getHistory bool) ([]model.UsernameSearchResult, error) {
 	db := datasource.Connect()
 	defer db.Close()
 
-	print(util.GetUsernameSearchResults(queryStringArgument))
+	//print(util.GetUsernameSearchResults(queryStringArgument))
 
-	rows, err := db.Query(util.GetUsernameSearchResults(queryStringArgument))
+	var query = ""
 
+	if getHistory {
+		query = util.GetHistoricUsernameSearchResults(queryStringArgument)
+	} else {
+		query = util.GetUsernameSearchResults(queryStringArgument)
+	}
+
+	rows, err := db.Query(query)
 	if err != nil {
 		log.Println(err.Error())
 		return nil, err

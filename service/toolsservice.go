@@ -28,7 +28,7 @@ func SearchTelephoneNumber(telephoneNumberString string) ([]model.TelephoneSearc
 	return records, err
 }
 
-func SearchUsername(usernameString string) ([]model.UsernameSearchResult, error) {
+func SearchUsername(usernameString string, getHistory bool) ([]model.UsernameSearchResult, error) {
 	// check the input string to see if it has a wildcard at the start or the end of the string
 	cleanInputString := usernameString
 	if strings.HasPrefix(usernameString, "*") {
@@ -39,7 +39,7 @@ func SearchUsername(usernameString string) ([]model.UsernameSearchResult, error)
 		cleanInputString = "%" + cleanInputString + "%"
 	}
 
-	records, err := dao.GetUsernameSearchResults(cleanInputString)
+	records, err := dao.GetUsernameSearchResults(cleanInputString, getHistory)
 
 	if err != nil {
 		log.Println(err.Error())
