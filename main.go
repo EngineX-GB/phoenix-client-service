@@ -84,6 +84,8 @@ func main() {
 	http.HandleFunc("/market/load/region", handler.LoadMarketByRegion)
 	http.HandleFunc("/feedback/load/recent", handler.HandleLoadRecentFeedbackRequest)
 	http.HandleFunc("/feedback/load/all", handler.HandleLoadAllFeedbackRequest)
+	http.HandleFunc("/servicereport/load/recent", handler.HandleLoadRecentServiceReportRequest)
+	http.HandleFunc("/servicereport/load/all", handler.HandleLoadAllServiceReportRequest)
 	http.HandleFunc("/override/add", handler.HandleAddOverrideRequest)
 	http.HandleFunc("/override/all", handler.HandleGetAllOverridesRequest)
 	http.HandleFunc("/override/remove", handler.HandleDeleteOverrideRequest)
