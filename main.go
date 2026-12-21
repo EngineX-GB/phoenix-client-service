@@ -82,6 +82,7 @@ func main() {
 	http.HandleFunc("/comms/email/account/remove", handler.DeleteEmailAccount)
 	http.HandleFunc("/comms/email/config/remove", handler.DeleteEmailConfig)
 	http.HandleFunc("/market/load/region", handler.LoadMarketByRegion)
+	http.HandleFunc("/market/load/ratings", handler.LoadRatingsData)
 	http.HandleFunc("/feedback/load/recent", handler.HandleLoadRecentFeedbackRequest)
 	http.HandleFunc("/feedback/load/all", handler.HandleLoadAllFeedbackRequest)
 	http.HandleFunc("/servicereport/load/recent", handler.HandleLoadRecentServiceReportRequest)
