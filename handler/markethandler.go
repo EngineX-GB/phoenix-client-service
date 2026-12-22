@@ -85,7 +85,15 @@ func LoadMarketByRegion(res http.ResponseWriter, req *http.Request) {
 		Timeout: 30 * time.Second,
 	}
 
-	req, err := http.NewRequest(http.MethodPost, config.GetMarketConnectorEndpoint()+"/load/region/"+regionId, nil)
+	var relativeUri = ""
+
+	if regionId == "all" {
+		relativeUri = "/load/regions"
+	} else {
+		relativeUri = "/load/region/" + regionId
+	}
+
+	req, err := http.NewRequest(http.MethodPost, config.GetMarketConnectorEndpoint()+relativeUri, nil)
 	if err != nil {
 		print(err.Error())
 		errorResponse.PublishErrorResponse(res, 500, "Internal Service Error", err.Error())
